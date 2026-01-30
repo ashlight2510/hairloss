@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탈모 개선 로드맵 | hairloss.funnyfunny.cloud</title>
+  <meta name="description" content="설문으로 내 상태를 파악하고, 오늘부터 바꾸면 좋은 행동 TOP 3를 바로 확인하세요. 진단이 아닌 생활 개선 가이드." />
+  <link rel="canonical" href="https://hairloss.funnyfunny.cloud/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hairloss.funnyfunny.cloud/" />
+  <meta property="og:title" content="탈모 개선 로드맵" />
+  <meta property="og:description" content="오늘부터 뭘 바꾸면 되는지가 바로 보이는, 행동 중심 탈모 개선 가이드." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%234a7c59'/><stop offset='100%25' style='stop-color:%236b9b7a'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='%23f8f6f1'/><path d='M50 25 C65 35 70 55 50 75 C30 55 35 35 50 25 Z' fill='url(%23g)' opacity='0.95'/></svg>" />
+  <style>
+    :root {
+      --bg: #f8f6f1;
+      --card: #ffffff;
+      --text: #2c2a26;
+      --muted: #6b6560;
+      --primary: #4a7c59;
+      --primary-light: #6b9b7a;
+      --accent: #8b7355;
+      --line: #e8e4dc;
+      --soft: #f0ede8;
+      --success: #4a7c59;
+      --warn: #b8860b;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding-top: 12px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      font-size: 26px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(74, 124, 89, 0.25);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .tagline {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+    .progress-bar {
+      height: 5px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .step {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .step.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 12px rgba(44, 42, 38, 0.06);
+      border: 1px solid var(--line);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .card .hint {
+      margin: 0 0 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      font-family: inherit;
+    }
+    .opt:hover {
+      border-color: rgba(74, 124, 89, 0.4);
+      background: var(--soft);
+    }
+    .opt.selected {
+      border-color: var(--primary);
+      background: rgba(74, 124, 89, 0.08);
+      color: var(--primary);
+    }
+    .opt:last-child { margin-bottom: 0; }
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(74, 124, 89, 0.3);
+    }
+    .btn.primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(74, 124, 89, 0.35);
+    }
+    .btn.primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn.ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 2px solid var(--line);
+    }
+    .btn.ghost:hover {
+      border-color: var(--muted);
+      color: var(--text);
+    }
+    /* Result */
+    .result-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .result-header .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      background: rgba(74, 124, 89, 0.12);
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .result-header h2 { margin: 0 0 8px; }
+    .result-header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .profile-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .profile-pill {
+      padding: 10px 14px;
+      background: var(--soft);
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .action-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 2px 10px rgba(44, 42, 38, 0.04);
+    }
+    .action-card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-card .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    .action-card .current {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .action-card .goal {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .action-card .why {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .action-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .action-card li { margin-bottom: 4px; }
+    .disclaimer {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--soft);
+      border-radius: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .footer-link {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(74, 124, 89, 0.25);
+    }
+    .footer-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(74, 124, 89, 0.3);
+    }
+    .footer-meta {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-meta a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">🌿</div>
+      <h1>탈모 개선 로드맵</h1>
+      <p class="tagline">오늘부터 뭘 바꾸면 되는지가 바로 보여요</p>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">1 / 5</div>
+    </div>
+
+    <!-- INTRO -->
+    <section class="step active" id="step0" data-step="0">
+      <div class="card">
+        <h2>간단한 설문으로 시작해요</h2>
+        <p class="hint">진단이 아니라, <strong>지금 이 사람에게 맞는 행동</strong>을 정리해드려요. 2~3분이면 끝나요.</p>
+        <button class="btn primary" id="btnStart" style="width:100%;">설문 시작하기</button>
+      </div>
+    </section>
+
+    <!-- 1차 설문 -->
+    <section class="step" id="step1" data-step="1">
+      <div class="card">
+        <h2>최근 6개월간 머리카락 빠짐 정도는?</h2>
+        <p class="hint">체감하시는 대로 선택해주세요.</p>
+        <button class="opt" data-q="loss" data-v="none">거의 없음</button>
+        <button class="opt" data-q="loss" data-v="more">예전보다 늘어남</button>
+        <button class="opt" data-q="loss" data-v="noticeable">눈에 띄게 많음</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="goStep(0)">이전</button>
+        <button class="btn primary" id="btn1" disabled onclick="goStep(2)">다음</button>
+      </div>
+    </section>
+
+    <section class="step" id="step2" data-step="2">
+      <div class="card">
+        <h2>하루 평균 수면 시간은?</h2>
+        <p class="hint">평소 기준으로 골라주세요.</p>
+        <button class="opt" data-q="sleep" data-v="low">5시간 미만</button>
+        <button class="opt" data-q="sleep" data-v="mid">5~6시간</button>
+        <button class="opt" data-q="sleep" data-v="ok">7시간 이상</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="goStep(1)">이전</button>
+        <button class="btn primary" id="btn2" disabled onclick="goStep(3)">다음</button>
+      </div>
+    </section>
+
+    <section class="step" id="step3" data-step="3">
+      <div class="card">
+        <h2>가족 중 탈모 경험자는?</h2>
+        <p class="hint">부모, 조부모 등 직계 가족 기준이에요.</p>
+        <button class="opt" data-q="family" data-v="none">없음</button>
+        <button class="opt" data-q="family" data-v="one">부/모 중 1명</button>
+        <button class="opt" data-q="family" data-v="both">양가 다수</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="goStep(2)">이전</button>
+        <button class="btn primary" id="btn3" disabled onclick="nextAfter1st()">다음</button>
+      </div>
+    </section>
+
+    <!-- 2차 미니 설문 A: 호르몬/유전 -->
+    <section class="step" id="stepA" data-step="A">
+      <div class="card">
+        <h2>이마·정수리 변화가 있으신가요?</h2>
+        <p class="hint">체감하시는 정도를 골라주세요.</p>
+        <button class="opt" data-q="hormone" data-v="m">M자 이마 후퇴가 느껴져요</button>
+        <button class="opt" data-q="hormone" data-v="top">정수리 가르마가 넓어졌어요</button>
+        <button class="opt" data-q="hormone" data-v="both">둘 다 해당해요</button>
+        <button class="opt" data-q="hormone" data-v="none">특별히 없어요</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="goStep(3)">이전</button>
+        <button class="btn primary" id="btnA" disabled onclick="nextAfter2nd('A')">다음</button>
+      </div>
+    </section>
+
+    <!-- 2차 미니 설문 B: 생활습관 -->
+    <section class="step" id="stepB" data-step="B">
+      <div class="card">
+        <h2>생활 습관은 어떠세요?</h2>
+        <p class="hint">가장 가깝다고 느끼는 항목을 골라주세요.</p>
+        <button class="opt" data-q="lifestyle" data-v="late">주 3회 이상 야식을 먹어요</button>
+        <button class="opt" data-q="lifestyle" data-v="drink">잦은 음주가 있어요</button>
+        <button class="opt" data-q="lifestyle" data-v="caffeine">하루 카페인을 많이 마셔요 (3잔 이상)</button>
+        <button class="opt" data-q="lifestyle" data-v="none">해당 없어요</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="prev2nd()">이전</button>
+        <button class="btn primary" id="btnB" disabled onclick="nextAfter2nd('B')">다음</button>
+      </div>
+    </section>
+
+    <!-- 2차 미니 설문 C: 두피 -->
+    <section class="step" id="stepC" data-step="C">
+      <div class="card">
+        <h2>두피 상태는 어떠세요?</h2>
+        <p class="hint">해당하는 것을 골라주세요.</p>
+        <button class="opt" data-q="scalp" data-v="itch">두피가 가렵거나 붉어요</button>
+        <button class="opt" data-q="scalp" data-v="tight">샴푸 후 당김이 느껴져요</button>
+        <button class="opt" data-q="scalp" data-v="dandruff">비듬이 있어요</button>
+        <button class="opt" data-q="scalp" data-v="none">특별한 문제 없어요</button>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" onclick="prev2nd()">이전</button>
+        <button class="btn primary" id="btnC" disabled onclick="showResult()">결과 보기</button>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section class="step" id="stepResult" data-step="result">
+      <div class="result-header">
+        <span class="badge">맞춤 개선 로드맵</span>
+        <h2>오늘부터 바꾸면 좋은 것 TOP 3</h2>
+        <p>지금 상태를 반영해 정리했어요</p>
+      </div>
+      <div id="profileSummary" class="profile-summary"></div>
+      <div id="actionList"></div>
+      <div class="disclaimer">
+        ⚠️ 본 서비스는 의학적 진단이 아닙니다. 생활 개선 가이드로만 참고해 주시고, 심한 탈모·두피 문제가 있다면 피부과 상담을 권장드려요.
+      </div>
+      <div class="btn-row" style="margin-top:24px">
+        <button class="btn primary" onclick="resetAll()" style="width:100%">처음부터 다시 하기</button>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <a href="https://funnyfunny.cloud" target="_blank" rel="noopener" class="footer-link">✨ 다른 서비스 보기</a>
+    <div class="footer-meta"><a href="https://funnyfunny.cloud" target="_blank" rel="noopener">funnyfunny.cloud</a></div>
+  </footer>
+
+  <script>
+(function () {
+  'use strict';
+  const state = { loss: '', sleep: '', family: '', hormone: '', lifestyle: '', scalp: '' };
+  let secondSteps = []; // e.g. ['A','C'] or ['B','C']
+
+  function selectOpt(stepId, q, v) {
+    const step = document.getElementById(stepId);
+    if (!step) return;
+    step.querySelectorAll('.opt[data-q="' + q + '"]').forEach(function (el) {
+      el.classList.toggle('selected', el.dataset.v === v);
+    });
+    state[q] = v;
+    var nextFn = null;
+    if (stepId === 'step1') nextFn = function () { goStep(2); };
+    else if (stepId === 'step2') nextFn = function () { goStep(3); };
+    else if (stepId === 'step3') nextFn = nextAfter1st;
+    else if (stepId === 'stepA') nextFn = function () { nextAfter2nd('A'); };
+    else if (stepId === 'stepB') nextFn = function () { nextAfter2nd('B'); };
+    else if (stepId === 'stepC') nextFn = showResult;
+    if (nextFn) setTimeout(nextFn, 350);
+  }
+
+  function goStep(n) {
+    const stepMap = { 0: 'step0', 1: 'step1', 2: 'step2', 3: 'step3', A: 'stepA', B: 'stepB', C: 'stepC', result: 'stepResult' };
+    const id = typeof n === 'number' ? stepMap[n] : stepMap[n];
+    document.querySelectorAll('.step').forEach(function (s) { s.classList.remove('active'); });
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    updateProgress(id);
+    if (id === 'stepResult') window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateProgress(activeId) {
+    const order = ['step0','step1','step2','step3'];
+    const idx = order.indexOf(activeId);
+    let total = 5;
+    let current = 0;
+    if (activeId === 'step0') { total = 5; current = 0; }
+    else if (idx >= 0) { current = idx + 1; }
+    else if (['stepA','stepB','stepC'].indexOf(activeId) >= 0) {
+      const pos = secondSteps.indexOf(activeId.replace('step','')) + 1;
+      current = 4 + pos;
+      total = 4 + secondSteps.length;
+    }
+    else if (activeId === 'stepResult') { current = total = 4 + secondSteps.length; }
+    document.getElementById('progressFill').style.width = (current / total * 100) + '%';
+    document.getElementById('progressLabel').textContent = current + ' / ' + total;
+  }
+
+  function nextAfter1st() {
+    if (!state.loss || !state.sleep || !state.family) return;
+    secondSteps = ['C'];
+    if (state.family !== 'none') secondSteps.unshift('A');
+    if (state.sleep !== 'ok' || state.loss !== 'none') secondSteps.push('B');
+    secondSteps = secondSteps.slice(0, 3);
+    goStep('step' + secondSteps[0]);
+  }
+
+  function prev2nd() {
+    const curr = secondSteps.find(function (s) {
+      const el = document.getElementById('step' + s);
+      return el && el.classList.contains('active');
+    });
+    if (!curr) { goStep(3); return; }
+    const i = secondSteps.indexOf(curr);
+    if (i <= 0) goStep(3);
+    else goStep('step' + secondSteps[i - 1]);
+  }
+
+  function nextAfter2nd(which) {
+    const i = secondSteps.indexOf(which);
+    if (i < 0 || i >= secondSteps.length - 1) showResult();
+    else goStep('step' + secondSteps[i + 1]);
+  }
+
+  function showResult() {
+    goStep('stepResult');
+    renderResult();
+  }
+
+  function renderResult() {
+    const genetic = state.family === 'both' ? '높음' : state.family === 'one' ? '중간' : '낮음';
+    const lifestyle = (state.sleep !== 'ok' || state.lifestyle !== 'none') ? '높음' : '낮음';
+    const scalp = (state.scalp && state.scalp !== 'none') ? '개선 필요' : '양호';
+    document.getElementById('profileSummary').innerHTML =
+      '<span class="profile-pill">유전 영향도: ' + genetic + '</span>' +
+      '<span class="profile-pill">생활습관 영향도: ' + lifestyle + '</span>' +
+      '<span class="profile-pill">두피 환경: ' + scalp + '</span>';
+
+    const actions = [];
+    if (state.sleep !== 'ok') {
+      const goal = state.sleep === 'low' ? '최소 6~7시간' : '최소 7시간';
+      actions.push({
+        title: '수면',
+        current: state.sleep === 'low' ? '5시간 미만' : '5~6시간',
+        goal: goal,
+        why: '모낭 성장 호르몬이 분비되는 시간대를 확보하는 게 중요해요.',
+        tips: ['잠들기 1시간 전 화면 끄기', '방을 어둡게, 시원하게 유지']
+      });
+    }
+    if (state.scalp && state.scalp !== 'none') {
+      const tips = [];
+      if (state.scalp === 'itch' || state.scalp === 'tight') tips.push('하루 2회 → 1회로 조정', '미지근한 물 사용', '손톱 ❌ 손끝 ⭕');
+      else if (state.scalp === 'dandruff') tips.push('비듬 전용 샴푸 고려', '두피 마사지로 혈액순환');
+      else tips.push('하루 2회 → 1회로 조정', '미지근한 물 사용');
+      actions.push({
+        title: '샴푸 습관',
+        current: '현재 두피 상태: ' + (state.scalp === 'itch' ? '가려움/붉음' : state.scalp === 'tight' ? '당김' : '비듬'),
+        goal: '자극 최소화',
+        why: '두피가 건강해야 모낭도 안정적으로 유지돼요.',
+        tips: tips
+      });
+    }
+    if (state.lifestyle && state.lifestyle !== 'none' || (state.sleep === 'ok' && actions.length < 2)) {
+      const tips = [];
+      if (state.lifestyle === 'late') tips.push('야식 대신 가벼운 간식', '취침 2~3시간 전 식사 마치기');
+      else if (state.lifestyle === 'drink') tips.push('음주 빈도 줄이기', '수분 충분히 보충');
+      else if (state.lifestyle === 'caffeine') tips.push('오후 늦은 카페인 줄이기', '녹차·허브티로 대체');
+      else tips.push('달걀 / 콩 / 생선 중 하루 1가지 추가', '단백질 섭취 빈도 점검');
+      actions.push({
+        title: '영양·생활',
+        current: state.lifestyle === 'late' ? '야식 빈번' : state.lifestyle === 'drink' ? '음주' : state.lifestyle === 'caffeine' ? '카페인 과다' : '영양 균형 점검',
+        goal: '균형 잡힌 식습관',
+        why: '모발은 단백질로 만들어져요. 영양이 골고루 들어와야 해요.',
+        tips: tips
+      });
+    }
+    if (actions.length === 0) {
+      actions.push({
+        title: '꾸준한 관리',
+        current: '현재 상태 양호',
+        goal: '유지하기',
+        why: '지금 습관을 유지하시면 돼요.',
+        tips: ['수면 7시간 이상 유지', '두피 자극 줄이기', '스트레스 관리']
+      });
+    }
+    const top3 = actions.slice(0, 3);
+    document.getElementById('actionList').innerHTML = top3.map(function (a, i) {
+      return '<div class="action-card">' +
+        '<h3><span class="num">' + (i + 1) + '</span> ' + a.title + '</h3>' +
+        '<div class="current">현재: ' + a.current + '</div>' +
+        '<div class="goal">목표: ' + a.goal + '</div>' +
+        '<div class="why">이유: ' + a.why + '</div>' +
+        '<ul>' + a.tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+        '</div>';
+    }).join('');
+  }
+
+  function resetAll() {
+    state.loss = state.sleep = state.family = state.hormone = state.lifestyle = state.scalp = '';
+    secondSteps = [];
+    document.querySelectorAll('.opt').forEach(function (el) { el.classList.remove('selected'); });
+    document.querySelectorAll('.btn.primary').forEach(function (b) { b.disabled = true; });
+    goStep(0);
+  }
+
+  document.getElementById('btnStart').addEventListener('click', function () { goStep(1); });
+  document.querySelectorAll('.step').forEach(function (step) {
+    step.querySelectorAll('.opt').forEach(function (opt) {
+      opt.addEventListener('click', function () {
+        const q = opt.dataset.q, v = opt.dataset.v;
+        if (q && v) selectOpt(step.id, q, v);
+      });
+    });
+  });
+
+  updateProgress('step0');
+  window.goStep = goStep;
+  window.nextAfter1st = nextAfter1st;
+  window.prev2nd = prev2nd;
+  window.nextAfter2nd = nextAfter2nd;
+  window.showResult = showResult;
+  window.resetAll = resetAll;
+})();
+  </script>
+</body>
+</html>
